@@ -1,0 +1,263 @@
+.cardWrapper {
+  position: relative;
+  width: 100%;
+  max-width: 290px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+  overflow: visible;
+  z-index: 1;
+}
+
+.cardWrapper:hover,
+.cardWrapper.active {
+  z-index: 1000;
+}
+
+.poster {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 6px;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+  position: relative;
+  z-index: 2;
+  display: block;
+}
+
+.hoverCard {
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  transform: translateX(-50%) scale(0.95);
+  width: 310px;
+  min-height: 290px;
+  height: auto;
+  background: #141414;
+  border-radius: 8px;
+  overflow: visible;
+  box-shadow: 0px 16px 36px rgba(0, 0, 0, 0.9);
+
+  /* hidden  by default */
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.25s ease,
+    visibility 0.25s ease,
+    transform 0.25s ease;
+
+  /* optimization */
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+.cardWrapper:hover .hoverCard,
+.cardWrapper.active .hoverCard,
+.hoverCard.showCard {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) scale(1);
+  pointer-events: auto;
+}
+
+.hoverCard:hover {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) scale(1);
+  pointer-events: auto;
+}
+.hoverImage {
+  width: 100%;
+  height: 130px;
+  object-fit: cover;
+  border-radius: 8px 8px 0 0;
+}
+
+.badge {
+  background: red;
+  color: white;
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  display: inline-block;
+  margin: 10px 0 0 12px;
+  font-weight: 500;
+}
+.buttonsRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px;
+}
+.circleButton:hover {
+  transform: scale(1.05);
+}
+.metaRow {
+  color: white;
+  display: flex;
+  gap: 10px;
+  margin: 8px 12px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.circleButtonSmall {
+  border-radius: 50%;
+  background: rgba(34, 34, 34, 0.8);
+  border: 1px solid #555;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.circleButtonSmall:hover {
+  background: #333;
+  border-color: #777;
+}
+.dot {
+  color: #888;
+  margin: 0 4px;
+}
+
+.genres {
+  color: #bbb;
+  font-size: 13px;
+  margin: 6px 12px 12px 12px;
+  line-height: 1.4;
+}
+.tag {
+  color: #ddd;
+}
+
+/* ===== Responsive Breakpoints ===== */
+
+/* Tablet: Scale hover/click card so it does NOT cover adjacent cards */
+@media (max-width: 1024px) {
+  .hoverCard {
+    width: 220px;
+    min-height: 235px;
+    top: -25px;
+    border-radius: 6px;
+    box-shadow: 0px 12px 30px rgba(0, 0, 0, 0.95);
+  }
+
+  .hoverImage {
+    height: 100px;
+  }
+
+  .buttonsRow {
+    margin: 8px 10px;
+    gap: 6px;
+  }
+
+  .circleButton,
+  .circleButtonSmall {
+    width: 28px !important;
+    height: 28px !important;
+  }
+
+  .metaRow {
+    margin: 6px 10px;
+    font-size: 12px;
+    gap: 8px;
+  }
+
+  .genres {
+    font-size: 11px;
+    margin: 4px 10px 8px 10px;
+  }
+}
+
+/* Mobile: Enable tap popup with compact, centered sizing */
+@media (max-width: 768px) {
+  .cardWrapper {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .hoverCard {
+    width: 195px;
+    min-height: 210px;
+    top: -18px;
+    border-radius: 6px;
+    box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.95);
+  }
+
+  .hoverImage {
+    height: 90px;
+  }
+
+  .badge {
+    font-size: 10px;
+    padding: 2px 6px;
+    margin: 6px 0 0 8px;
+  }
+
+  .buttonsRow {
+    margin: 6px 8px;
+    gap: 5px;
+  }
+
+  .circleButton,
+  .circleButtonSmall {
+    width: 24px !important;
+    height: 24px !important;
+  }
+
+  .metaRow {
+    margin: 4px 8px;
+    font-size: 11px;
+    gap: 6px;
+  }
+
+  .genres {
+    font-size: 10px;
+    margin: 4px 8px 8px 8px;
+  }
+}
+
+/* Small mobile: ultra-compact */
+@media (max-width: 480px) {
+  .hoverCard {
+    width: 165px;
+    min-height: 180px;
+    top: -12px;
+  }
+
+  .hoverImage {
+    height: 75px;
+  }
+
+  .badge {
+    font-size: 9px;
+    margin: 4px 0 0 6px;
+  }
+
+  .buttonsRow {
+    margin: 4px 6px;
+    gap: 4px;
+  }
+
+  .circleButton,
+  .circleButtonSmall {
+    width: 20px !important;
+    height: 20px !important;
+  }
+
+  .metaRow {
+    font-size: 10px;
+    margin: 3px 6px;
+  }
+
+  .genres {
+    display: none;
+  }
+}
+
