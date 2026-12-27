@@ -86,15 +86,17 @@ npm install
 
 ### 4. Configure the TMDB API
 
-Create a `.env` file in the project root and add your TMDB API key:
+Create a `.env` file in the project root and add your TMDB API key. The variable name must match the one used by the app:
 
 ```env
-VITE_TMDB_API_KEY=your_tmdb_api_key
+VITE_API_KEY=your_tmdb_api_key
 ```
 
 Obtain an API key from [The Movie Database (TMDB)](https://www.themoviedb.org/).
 
-**Important:** Never commit your `.env` file or expose your API credentials publicly.
+For deployment, add `VITE_API_KEY` as an environment variable in your hosting provider's project settings, then trigger a new deployment. Vite includes `VITE_` variables in the browser bundle, so this key is visible to visitors; restrict it in TMDB settings where possible and never use a private server-side secret with this frontend.
+
+**Important:** Never commit your `.env` file. If a key has been shared publicly, revoke it and create a replacement before deploying.
 
 ### 5. Run the Development Server
 
